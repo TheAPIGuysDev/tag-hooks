@@ -1,0 +1,22 @@
+name: Writer block probe (temporary)
+on:
+  push:
+    branches: [canary/writer-block-probe]
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  probe:
+    name: Probe
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          WRONG_SHA: ${{ github.sha }}
+        run: |
+          echo "PROBE query"
+          gh api graphql -f query='query{viewer{login} repository(owner:"TheAPIGuysDev",name:"tag-hooks"){viewerPermission pullRequest(number:3){mergeable mergeStateStatus viewerCanMergeAsAdmin} ref(qualifiedName:"refs/heads/main"){refUpdateRule{pattern viewerCanPush}}}}' || true
+          echo
+          echo "PROBE merge attempt (wrong head sha, cannot merge)"
+          gh api -X PUT repos/TheAPIGuysDev/tag-hooks/pulls/3/merge -f merge_method=rebase -f sha="$WRONG_SHA" || true
