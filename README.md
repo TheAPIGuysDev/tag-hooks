@@ -2,7 +2,8 @@
 
 Shared pre-commit hooks: commit-message validation for repositories that release with
 [release-please](https://github.com/googleapis/release-please), and a worktree-safe
-gitleaks scan.
+gitleaks scan. It also holds the **Commit gate** workflow that runs on every pull request
+in TheAPIGuysDev.
 
 ## Set up in one command
 
