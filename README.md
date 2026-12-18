@@ -77,7 +77,7 @@ contributor or an automated agent won't have installed it.
 
 The organization ruleset **`commit-gate`** runs
 [`.github/workflows/commit-gate.yml`](.github/workflows/commit-gate.yml) from this
-repository, at a version tag that can't be moved, on every pull request into the default branch of every
+repository, pinned by SHA, on every pull request into the default branch of every
 TheAPIGuysDev repository. Only forks of outside projects are excluded, because their
 upstream syncs carry upstream's commits. The check shows on the pull request as
 **Commit gate**, and the pull request can't merge until it passes. New repositories are
@@ -185,10 +185,10 @@ rev: 0123456789abcdef0123456789abcdef01234567 # v1.0.0
 Bumping a pin runs new code in your CI and on developer machines. Review the diff rather
 than treating it as routine.
 
-The org ruleset can't take a SHA, so it runs `commit-gate.yml` at a version tag. This
-repository's `version-tags` ruleset stops any `v*` tag being moved or deleted, so that tag
-is as fixed as a SHA. A change merged here does nothing until a new tag is added and the
-ruleset points at it, a reviewed change in tag-opentofu `envs/github-org`.
+The org ruleset pins `commit-gate.yml` the same way. A change merged here does nothing
+until the ruleset's pinned SHA is bumped, and that bump is an org ruleset change that
+gets reviewed like any other. It has to be a SHA: pointed at a tag, GitHub ran no Commit
+gate at all and every pull request waited on it (2026-12-18).
 
 ## Secret scanning in worktrees: `gitleaks-staged`
 
